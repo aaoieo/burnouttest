@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>번아웃 자가진단 테스트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── 변수 ──────────────────────────────────────────── */
+    :root {
+      --bg:            #FAF8F3;
+      --bg-2:          #F5EEE4;
+      --surface:       #FFFFFF;
+      --border:        #E8E0D5;
+      --border-light:  #F0EAE0;
+
+      --text:          #2C2418;
+      --text-sub:      #7A6E66;
+      --text-muted:    #A89E96;
+
+      --primary:       #5C4033;
+      --primary-h:     #4A3228;
+      --primary-light: #F5EDE8;
+
+      --green:         #4A7858;
+      --green-bg:      #EEF7F2;
+      --green-bd:      #C0D9CB;
+      --amber:         #8B6B2B;
+      --amber-bg:      #FBF3E5;
+      --amber-bd:      #DCC98A;
+      --rose:          #8B4040;
+      --rose-bg:       #FBEDEB;
+      --rose-bd:       #D9B0B0;
+
+      --shadow:        0 2px 12px rgba(60,40,20,.07);
+      --shadow-lg:     0 8px 32px rgba(60,40,20,.10);
+      --r:             18px;
+      --r-sm:          12px;
+    }
+
+    /* ── 리셋 & 기본 ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 모든 스크린 기본: 숨김 + flex 설정은 각자 */
+    .screen { display: none; min-height: 100vh; }
+
+    /* ── 인트로 ────────────────────────────────────────── */
+    #screen-intro {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #FAF8F3 0%, #F5EDE0 45%, #EDDDCA 100%);
+    }
+
+    /* 배경 장식 원 */
+    .deco {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .deco-1 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, #D4A882 0%, transparent 70%);
+      top: -120px; right: -110px;
+      opacity: .32;
+    }
+    .deco-2 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, #8BAA8E 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      opacity: .25;
+    }
+    .deco-3 {
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, #C4956A 0%, transparent 70%);
+      top: 42%; left: 8%;
+      opacity: .18;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .32rem .875rem;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: .06em;
+      margin-bottom: 1.75rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .intro-title {
+      font-size: clamp(2.25rem, 10vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 1.25rem;
+    }
+    .intro-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .intro-desc {
+      font-size: .925rem;
+      color: var(--text-sub);
+      font-weight: 400;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      word-break: keep-all;
+    }
+
+    .intro-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-bottom: 2.5rem;
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+    .intro-meta-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .btn-start {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--primary);
+      color: #FAF8F3;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: .95rem 2.25rem;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: -.01em;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(92,64,51,.32);
+    }
+    .btn-start:hover {
+      background: var(--primary-h);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(92,64,51,.38);
+    }
+    .btn-start:active { transform: translateY(0); }
+    .btn-start svg { transition: transform .2s; }
+    .btn-start:hover svg { transform: translateX(3px); }
+
+    /* ── 설문 ──────────────────────────────────────────── */
+    #screen-survey { flex-direction: column; }
+
+    .survey-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 1.25rem .75rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 8px rgba(60,40,20,.05);
+    }
+    .survey-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .625rem;
+    }
+    .section-chip {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: .25rem .625rem;
+      border-radius: 100px;
+      word-break: keep-all;
+    }
+    .q-counter {
+      font-size: .8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      margin-left: .5rem;
+    }
+    .progress-track {
+      height: 5px;
+      background: var(--border-light);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9B7B60, #5C4033);
+      border-radius: 100px;
+      transition: width .4s cubic-bezier(.25,.46,.45,.94);
+      width: 0%;
+    }
+
+    .survey-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.25rem 2.5rem;
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: .8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: .25rem 0;
+      margin-bottom: 1.25rem;
+      transition: color .15s;
+    }
+    .back-btn:hover { color: var(--text-sub); }
+    .back-btn.hidden { visibility: hidden; pointer-events: none; }
+
+    /* 슬라이드 래퍼 */
+    .q-slide-wrap {
+      overflow: hidden;
+      border-radius: var(--r);
+      margin-bottom: 1.25rem;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+    .q-num {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .875rem;
+    }
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* 척도 */
+    .scale-wrap {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+    .scale-desc {
+      display: flex;
+      justify-content: space-between;
+      font-size: .7rem;
+      color: var(--text-muted);
+      margin-bottom: .75rem;
+    }
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: .5rem;
+    }
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+    }
+    .scale-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 2px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scale-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.05);
+    }
+    .scale-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FAF8F3;
+      transform: scale(1.08);
+    }
+    .scale-label {
+      font-size: .585rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.3;
+      white-space: pre-line;
+    }
+
+    /* ── 로딩 ──────────────────────────────────────────── */
+    #screen-loading {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .loading-rings {
+      position: relative;
+      width: 80px; height: 80px;
+    }
+    .loading-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+    }
+    .ring-1 {
+      border-top-color: var(--primary);
+      animation: spin 1.2s linear infinite;
+    }
+    .ring-2 {
+      border-right-color: #9B7B60;
+      inset: 10px;
+      animation: spin 1.8s linear infinite reverse;
+    }
+    .ring-3 {
+      border-bottom-color: #C4A08A;
+      inset: 20px;
+      animation: spin 2.4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-align: center;
+    }
+    .loading-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .loading-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .loading-dot:nth-child(2) { animation-delay: .2s; }
+    .loading-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); opacity: .4; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+
+    /* ── 결과 ──────────────────────────────────────────── */
+    #screen-result { display: none; }
+
+    .result-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .result-header h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      margin-bottom: .3rem;
+    }
+    .result-header p {
+      font-size: .875rem;
+      color: var(--text-muted);
+    }
+
+    .overall-card {
+      background: linear-gradient(135deg, #3D3228 0%, #5C4033 55%, #7A5C4A 100%);
+      color: #FAF8F3;
+      border-radius: var(--r);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .overall-eyebrow {
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .6;
+      margin-bottom: .4rem;
+    }
+    .overall-status {
+      font-size: 1.375rem;
+      font-weight: 800;
+      margin-bottom: .45rem;
+      letter-spacing: -.01em;
+    }
+    .overall-desc {
+      font-size: .85rem;
+      opacity: .82;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .dim-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+    .dim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .dim-en {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: .15rem;
+    }
+    .dim-ko {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: .3rem .75rem;
+      border-radius: 100px;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-green { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-bd); }
+    .badge-amber { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-bd); }
+    .badge-rose  { background: var(--rose-bg);   color: var(--rose);   border: 1px solid var(--rose-bd);  }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .score-track {
+      flex: 1;
+      height: 7px;
+      background: var(--border-light);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 100px;
+      width: 0%;
+      transition: width 1.2s cubic-bezier(.25,.46,.45,.94);
+    }
+    .fill-green { background: linear-gradient(90deg,#6BAE8C,#4A7858); }
+    .fill-amber { background: linear-gradient(90deg,#CBA048,#8B6B2B); }
+    .fill-rose  { background: linear-gradient(90deg,#C07070,#8B4040); }
+    .score-val {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dim-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: .625rem;
+    }
+    .dim-body {
+      font-size: .875rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      word-break: keep-all;
+    }
+    .tip-box {
+      background: var(--bg-2);
+      border-radius: var(--r-sm);
+      padding: .875rem 1rem;
+      font-size: .82rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .tip-box::before { content: '💡 '; }
+    .wellness-box {
+      background: var(--green-bg);
+      border-radius: var(--r-sm);
+      padding: .875rem 1rem;
+      font-size: .82rem;
+      color: var(--green);
+      line-height: 1.65;
+      margin-top: .75rem;
+      word-break: keep-all;
+    }
+    .wellness-box::before { content: '🌿 '; }
+    .warning-box {
+      background: var(--rose-bg);
+      border-left: 3px solid var(--rose);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: .75rem 1rem;
+      font-size: .8rem;
+      color: var(--rose);
+      margin-top: .75rem;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .btn-share, .btn-restart {
+      flex: 1;
+      padding: .9rem;
+      border-radius: 100px;
+      font-family: inherit;
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      transition: all .15s;
+    }
+    .btn-share {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text-sub);
+    }
+    .btn-share:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-restart {
+      background: var(--primary);
+      border: none;
+      color: #FAF8F3;
+    }
+    .btn-restart:hover {
+      background: var(--primary-h);
+      transform: translateY(-1px);
+    }
+
+    /* ── 애니메이션 ─────────────────────────────────────── */
+    @keyframes slideInRight {
+      from { transform: translateX(56px); opacity: 0; }
+      to   { transform: translateX(0);   opacity: 1; }
+    }
+    @keyframes slideOutLeft {
+      from { transform: translateX(0);    opacity: 1; }
+      to   { transform: translateX(-56px); opacity: 0; }
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-56px); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+    @keyframes slideOutRight {
+      from { transform: translateX(0);   opacity: 1; }
+      to   { transform: translateX(56px); opacity: 0; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes screenFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .anim-sir { animation: slideInRight .32s cubic-bezier(.25,.46,.45,.94) both; }
+    .anim-sol { animation: slideOutLeft .2s cubic-bezier(.55,.055,.675,.19) both; }
+    .anim-sil { animation: slideInLeft  .32s cubic-bezier(.25,.46,.45,.94) both; }
+    .anim-sor { animation: slideOutRight .2s cubic-bezier(.55,.055,.675,.19) both; }
+    .anim-fiu { animation: fadeInUp .4s ease both; }
+    .anim-sf  { animation: screenFade .35s ease both; }
+
+    /* ── 반응형 ────────────────────────────────────────── */
+    @media (max-width: 400px) {
+      .scale-btn { font-size: .9rem; border-radius: 9px; }
+      .scale-label { font-size: .52rem; }
+      .scale-grid { gap: .35rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ INTRO ══════════ -->
+<div id="screen-intro" class="screen">
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+  <div class="deco deco-3"></div>
+
+  <div class="intro-content">
+    <div class="intro-badge">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      MBI 기반 자가진단
+    </div>
+
+    <h1 class="intro-title">
+      나는 지금,<br><em>번아웃</em>일까?
+    </h1>
+
+    <p class="intro-desc">
+      지난 한 달, 당신은 어떤 상태였나요?<br>
+      Maslach Burnout Inventory 기반의 30문항으로<br>
+      지금 내 상태를 정확하게 파악해 보세요.
+    </p>
+
+    <div class="intro-meta">
+      <span>30문항</span>
+      <span class="intro-meta-dot"></span>
+      <span>약 5–7분</span>
+      <span class="intro-meta-dot"></span>
+      <span>익명</span>
+    </div>
+
+    <button class="btn-start" onclick="startSurvey()">
+      지금 확인하기
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+
+<!-- ══════════ SURVEY ══════════ -->
+<div id="screen-survey" class="screen">
+  <div class="survey-header">
+    <div class="survey-header-row">
+      <span class="section-chip" id="section-chip"></span>
+      <span class="q-counter" id="q-counter"></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="survey-body">
+    <button class="back-btn hidden" id="back-btn" onclick="goBack()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      이전 문항
+    </button>
+
+    <div class="q-slide-wrap">
+      <div class="question-card" id="q-card">
+        <div class="q-num" id="q-num"></div>
+        <p class="q-text" id="q-text"></p>
+      </div>
+    </div>
+
+    <div class="scale-wrap">
+      <div class="scale-desc">
+        <span>전혀 없음</span>
+        <span>항상</span>
+      </div>
+      <div class="scale-grid" id="scale-grid"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ LOADING ══════════ -->
+<div id="screen-loading" class="screen">
+  <div class="loading-rings">
+    <div class="loading-ring ring-1"></div>
+    <div class="loading-ring ring-2"></div>
+    <div class="loading-ring ring-3"></div>
+  </div>
+  <p class="loading-text">마음을 분석 중입니다...</p>
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+</div>
+
+
+<!-- ══════════ RESULT ══════════ -->
+<div id="screen-result" class="screen">
+  <div class="result-inner" id="result-inner"></div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════════════════════
+   데이터
+════════════════════════════════════════════════════════ */
+const QUESTIONS = [
+  // Section A — 정서적 소진
+  { id:1,  s:'A', text:'일을 마치고 나면 감정적으로 완전히 고갈된 느낌이 든다.' },
+  { id:2,  s:'A', text:'하루가 끝날 때면 기진맥진하여 아무것도 하고 싶지 않다.' },
+  { id:3,  s:'A', text:'아침에 일어나 오늘 하루를 또 버텨야 한다는 생각에 지친다.' },
+  { id:4,  s:'A', text:'사람들을 상대하는 일이 나를 극도로 지치게 한다.' },
+  { id:5,  s:'A', text:'직장에서 받는 스트레스로 몸이 쇠약해지는 느낌이다.' },
+  { id:6,  s:'A', text:'요즘 무언가에 흥미나 열정을 느끼기가 어렵다.' },
+  { id:7,  s:'A', text:'일이 나에게 너무 많은 것을 요구하고 있다고 느낀다.' },
+  { id:8,  s:'A', text:'감정적으로 더 이상 줄 게 없다는 생각이 든다.' },
+  { id:9,  s:'A', text:'직장을 생각하면 무기력함과 공허함이 밀려온다.' },
+  { id:10, s:'A', text:'사람들과 함께 있어도 내 마음이 이미 텅 빈 것 같다.' },
+  // Section B — 탈인격화
+  { id:11, s:'B', text:'요즘 사람들을 사람으로 보기보다 처리해야 할 대상처럼 느껴진다.' },
+  { id:12, s:'B', text:'사람들이 나에게 일어난 일에 대해 무감각해지고 있다.' },
+  { id:13, s:'B', text:'이 일을 시작한 후 사람들에게 점점 냉담해진 것 같다.' },
+  { id:14, s:'B', text:'일부 동료나 고객에게 짜증스럽거나 귀찮다는 감정이 든다.' },
+  { id:15, s:'B', text:'다른 사람의 문제나 감정에 신경을 끄고 싶어진다.' },
+  { id:16, s:'B', text:'주변 사람들에게 형식적이고 기계적으로 반응하는 나를 발견한다.' },
+  { id:17, s:'B', text:'예전에는 신경 쓰이던 일이 이제는 별로 중요하게 느껴지지 않는다.' },
+  { id:18, s:'B', text:'타인의 어려움에 공감하는 능력이 줄어든 것 같다.' },
+  { id:19, s:'B', text:'나도 모르게 사람들에게 날카롭거나 무뚝뚝하게 대한 적이 있다.' },
+  { id:20, s:'B', text:'사람들과 거리를 두고 싶은 욕구가 강해지고 있다.' },
+  // Section C — 개인적 성취감
+  { id:21, s:'C', text:'나는 내가 하는 일이 사람들에게 긍정적인 영향을 준다고 느낀다.' },
+  { id:22, s:'C', text:'내 일에서 의미와 보람을 찾을 수 있다.' },
+  { id:23, s:'C', text:'나는 내가 맡은 일을 효과적으로 해내고 있다.' },
+  { id:24, s:'C', text:'어려운 상황에서도 나는 좋은 결과를 만들어낼 수 있다.' },
+  { id:25, s:'C', text:'나는 직장에서 나의 역량이 인정받고 있다고 느낀다.' },
+  { id:26, s:'C', text:'일을 통해 성장하고 발전하고 있다는 느낌이 든다.' },
+  { id:27, s:'C', text:'내가 내린 결정이나 행동이 좋은 결과로 이어진다고 생각한다.' },
+  { id:28, s:'C', text:'나는 내 일의 목표와 방향에 대해 명확히 알고 있다.' },
+  { id:29, s:'C', text:'내가 하는 일이 가치 있다는 생각이 든다.' },
+  { id:30, s:'C', text:'요즘 나는 나 자신이 능력 있는 사람이라고 느낀다.' },
+]
+
+const SECTION_NAMES = {
+  A: '정서적 소진 (Emotional Exhaustion)',
+  B: '탈인격화 (Depersonalization)',
+  C: '개인적 성취감 (Personal Accomplishment)',
+}
+
+const SCALE_LABELS = ['전혀\n없음', '거의\n없음', '가끔', '종종', '자주', '항상']
+
+const RES = {
+  EE: {
+    en: 'Emotional Exhaustion', ko: '정서적 소진',
+    low: {
+      badge:'🟢 양호', bc:'badge-green', fc:'fill-green',
+      title:'당신은 지금, 감정적으로 꽤 건강한 상태예요.',
+      body:'지치지 않은 게 아니에요. 힘든 날도 있었겠지만, 당신은 그 감정을 어느 정도 잘 털어내고 회복하는 힘을 갖고 있어요. 아침에 일어날 때 "오늘도 해볼 수 있겠다"는 감각이 아직 살아있고, 사람들과 함께하는 시간이 완전히 소모적으로만 느껴지지는 않는 상태예요. 이 상태를 당연하게 여기지 말고, 지금처럼 나를 적절히 충전시키는 습관을 유지해 가세요.',
+      tip:'아직 불꽃이 꺼지지 않았어요. 그 불씨를 잘 지켜주세요.', warn:null,
+      wellness:'현재의 긍정적인 에너지를 잘 유지하고 회복 탄력성을 높일 수 있도록 \'가벼운 운동(10분 산책)\'을 일상의 루틴으로 추천합니다.',
+    },
+    medium: {
+      badge:'🟡 경계', bc:'badge-amber', fc:'fill-amber',
+      title:'당신은 지금, 서서히 연료가 줄어들고 있어요.',
+      body:'완전히 쓰러진 건 아니에요. 그런데 분명히 예전 같지 않은 느낌, 알죠? 강의 듣다가 멍해지는 시간이 늘었고, 집에 돌아오면 아무것도 하기 싫고, 주말이 지나도 월요일이 여전히 두려운 그 감각. 아직 기능은 하고 있지만, 내 안의 에너지 게이지가 절반 아래로 내려와 있는 상태예요. 지금 이 신호를 무시하고 계속 달리면 완전한 소진으로 이어질 수 있어요. 지금이 멈추기 가장 좋은 타이밍이에요.',
+      tip:'무너지기 전에 신호를 보내고 있어요. 지금 그 신호를 들어주세요.\n하루 중 딱 15분만, 아무것도 안 해도 되는 시간을 만들어보세요.', warn:null,
+      wellness:'서서히 고갈되는 에너지를 보존하는 것이 급선무입니다. 더 큰 소진을 막기 위해 \'숙면\'을 통한 물리적 휴식과 \'우선순위 정하기\'를 통해 업무 부하를 줄일 것을 권장합니다.',
+    },
+    high: {
+      badge:'🔴 위험', bc:'badge-rose', fc:'fill-rose',
+      title:'당신은 지금, 감정의 연료가 완전히 바닥난 상태예요.',
+      body:'열심히 살았어요. 과제, 시험, 알바, 취준, 인간관계 — 놓치면 안 될 것들이 너무 많았고 그 모든 걸 어떻게든 해내려고 버텨왔죠. 근데 어느 순간부터 아침에 눈 뜨는 게 너무 힘들고, 친구들이랑 있어도 웃는 게 연기처럼 느껴지고, 울고 싶은데 이유도 모르겠는 날이 생겼을 거예요. 게으른 게 아니에요. 의지가 약한 것도 아니에요. 오히려 너무 오래, 너무 많이 의지로만 버텨온 결과예요.',
+      tip:'노력 안 한 게 아니라, 너무 오래 너무 많이 노력한 거예요. 이제 멈춰도 돼요.',
+      warn:'이 상태가 2주 이상 지속된다면 학교 상담센터 또는 전문가와 이야기 나눠보길 권해요.',
+      wellness:'모든 연료가 바닥난 상태이므로 즉각적인 이완이 필요합니다. \'자연과 가까워지기\'를 통해 오감을 정화하고, \'숙면\'으로 몸과 마음을 완전히 쉬게 해주는 것이 가장 중요합니다.',
+    },
+  },
+  DP: {
+    en: 'Depersonalization', ko: '탈인격화',
+    low: {
+      badge:'🟢 양호', bc:'badge-green', fc:'fill-green',
+      title:'당신은 지금, 사람들과의 연결감이 잘 살아있는 상태예요.',
+      body:'팀플 팀원이 힘들다고 하면 같이 걱정되고, 친구 고민을 들으면 진심으로 공감이 되는 상태. 사람을 사람으로 느끼는 감각이 아직 잘 작동하고 있어요. 지치는 날도 있겠지만, 그 피로가 아직 관계를 향한 마음까지 닫아버리진 않았어요. 이 따뜻한 감각, 앞으로도 잘 지켜나가길 바라요.',
+      tip:'사람을 향한 마음이 아직 열려있어요. 그게 생각보다 소중한 거예요.', warn:null,
+      wellness:'사람들과의 건강한 연결감을 유지하고 강화할 수 있도록 \'주변 사람들에게 도움을 구하기\'나 좋아하는 사람들과의 대화 시간을 가질 것을 추천합니다.',
+    },
+    medium: {
+      badge:'🟡 경계', bc:'badge-amber', fc:'fill-amber',
+      title:'당신은 지금, 사람들에 대한 감각이 조금씩 무뎌지고 있어요.',
+      body:'일부러 그러는 게 아닌데, 예전보다 사람들 말이 귀에 잘 안 들어오고, 누군가 부탁하면 짜증이 먼저 올라오고, 친한 친구 고민도 예전만큼 집중해서 듣기가 힘들어진 것 같은 느낌. 나쁜 사람이 된 것 같아서 스스로 죄책감을 느끼기도 했을 거예요. 그 냉담함은 성격이 변한 게 아니에요. 너무 많은 것들에 신경을 쓰다가 마음이 스스로 셔터를 조금씩 내리기 시작한 거예요.',
+      tip:'차가워진 게 아니라, 더 이상 데일 여유가 없어진 거예요.\n모든 관계에 에너지를 쏟으려 하지 말고, 정말 소중한 한두 명에게만 집중해보세요.', warn:null,
+      wellness:'관계에서 오는 피로감을 줄여야 합니다. \'우선순위 정하기\'를 통해 심리적 경계선을 세우고, 감당하기 어려운 부탁은 정중히 거절하는 법을 연습하도록 제안합니다.',
+    },
+    high: {
+      badge:'🔴 위험', bc:'badge-rose', fc:'fill-rose',
+      title:'당신은 지금, 사람이 사람처럼 느껴지지 않는 상태예요.',
+      body:'처음엔 그러지 않았을 거예요. 근데 어느 순간부터 팀플 단톡이 울리면 한숨이 나오고, 교수님 말이 그냥 소음처럼 들리고, 친한 친구 고민을 들으면서도 속으로 "그래서 어쩌라고"가 튀어나오는 내가 좀 낯설고 무섭게 느껴졌을 거예요. 사람 만나는 게 그냥 피곤해서 약속을 자꾸 취소하게 되고, 혼자 있는 게 더 편해진 상태. 나쁜 사람이 된 게 아니에요. 마음이 스스로를 지키려고 감각을 닫아버린 거예요.',
+      tip:'셔터를 내린 건 당신이 약해서가 아니라, 그만큼 오래 버텨왔기 때문이에요.\n억지로 관계를 회복하려 애쓰지 않아도 돼요. 사람이 그리워지는 감각은, 내가 충전되면 자연스럽게 돌아와요.',
+      warn:'이 상태가 2주 이상 지속된다면 학교 상담센터 또는 전문가와 이야기 나눠보길 권해요.',
+      wellness:'사람과 사회적 자극으로부터 분리되어야 하는 시기입니다. \'디지털 디톡스\'로 SNS와 메신저 소음을 차단하고, \'자연과 가까워지기\'를 통해 타인이 아닌 \'나\'를 들여다보는 시간을 확보하게 합니다.',
+    },
+  },
+  PA: {
+    en: 'Personal Accomplishment', ko: '개인적 성취감',
+    high: { // 양호
+      badge:'🟢 양호', bc:'badge-green', fc:'fill-green',
+      title:'당신은 지금, 나 자신을 꽤 믿고 있는 상태예요.',
+      body:'뭔가를 해냈을 때 뿌듯함을 느끼고, 내가 하는 일이 의미 있다는 감각이 살아있어요. 완벽하지 않아도 "그래도 나 나름 잘하고 있어"라고 스스로를 인정할 수 있는 상태. 이게 사실 쉬운 일이 아닌데, 당신은 그걸 잘 유지하고 있어요. 자기 효능감이 살아있다는 건 번아웃을 막아주는 가장 강력한 방패 중 하나예요.',
+      tip:'스스로를 믿는 힘, 그게 지금 당신의 가장 큰 자원이에요.', warn:null,
+      wellness:'지금의 자기 효능감을 유지할 수 있도록 \'단기적이고 현실적인 목표 세우기\'를 통해 작은 성취의 즐거움을 지속하도록 독려합니다.',
+    },
+    medium: {
+      badge:'🟡 경계', bc:'badge-amber', fc:'fill-amber',
+      title:'당신은 지금, 내가 잘하고 있는 건지 가끔 흔들리는 상태예요.',
+      body:'열심히 하고 있는 건 알아요. 근데 뭔가 남는 게 없는 느낌, 학점을 잘 받아도 기쁘기보다 "다음엔 더 잘해야 해"가 먼저 들고, 칭찬을 들어도 "그냥 운이었겠지"라는 생각이 드는 그 느낌. 주변 친구들은 다 뭔가를 이뤄가는 것 같은데 나만 제자리인 것 같고, 나는 뭘 잘하는 사람인지 점점 모르겠어지는 상태예요. 능력이 없는 게 아니에요. 스스로를 인정하는 감각이 조금 무뎌진 거예요.',
+      tip:'잘 못하는 게 아니에요. 잘하고 있다는 걸 느끼는 감각이 피로해진 거예요.\n오늘 내가 한 것 중 딱 한 가지만 골라서 스스로 칭찬해보세요. "오늘 강의 끊기지 않고 들었다"도 충분해요.', warn:null,
+      wellness:'흔들리는 자신감을 회복해야 합니다. 아주 사소한 일이라도 끝내볼 수 있는 \'단기적이고 현실적인 목표 세우기\'를 통해 "나도 할 수 있다"는 감각을 다시 깨우도록 추천합니다.',
+    },
+    low: { // 위험
+      badge:'🔴 위험', bc:'badge-rose', fc:'fill-rose',
+      title:'당신은 지금, 내가 가진 게 아무것도 없는 것 같은 느낌이 드는 상태예요.',
+      body:'열심히 살고 있는데 공허해요. 뭘 해도 충분하다는 느낌이 없고, 취준하면서 내 스펙을 보면 한숨이 나오고, 친구들 SNS 보면 나만 뒤처지는 것 같고, 칭찬을 들어도 기쁘기보다 "들키면 어떡하지"라는 불안이 먼저 올라오는 그 느낌. 내가 뭘 잘하는 사람인지, 내가 어디로 가고 있는 건지 점점 모르겠어지는 상태예요. 능력이 없어서가 아니에요. 오랫동안 스스로를 너무 가혹하게 채찍질해온 나머지, 무엇을 해도 충분하다는 감각 자체를 잃어버린 거예요.',
+      tip:'부족한 게 아니에요. 스스로를 충분하다고 느끼는 연습이 필요한 시점이에요.\n남과 비교하는 SNS를 잠깐 멀리하고, 과거의 나와만 비교해보세요. 1년 전 나보다 분명히 성장해 있을 거예요.',
+      warn:'이 상태가 2주 이상 지속된다면 학교 상담센터 또는 전문가와 이야기 나눠보길 권해요.',
+      wellness:'무너진 자존감을 나를 돌보는 행위로 채워야 합니다. \'건강한 식단\'을 스스로 준비하며 자신을 아끼는 마음을 느끼게 하고, 남과 비교하게 되는 \'디지털 디톡스\'를 통해 내면의 가치에 집중하게 합니다.',
+    },
+  },
+}
+
+/* ════════════════════════════════════════════════════════
+   상태
+════════════════════════════════════════════════════════ */
+let idx = 0
+let answers = new Array(30).fill(-1)
+let busy = false
+
+/* ════════════════════════════════════════════════════════
+   화면 전환
+════════════════════════════════════════════════════════ */
+const DISPLAY = {
+  'screen-intro':   'flex',
+  'screen-survey':  'flex',
+  'screen-loading': 'flex',
+  'screen-result':  'block',
+}
+
+function show(id) {
+  ['screen-intro','screen-survey','screen-loading','screen-result'].forEach(s => {
+    document.getElementById(s).style.display = 'none'
+  })
+  const el = document.getElementById(id)
+  el.style.display = DISPLAY[id]
+  el.classList.remove('anim-sf')
+  void el.offsetWidth // reflow
+  el.classList.add('anim-sf')
+}
+
+window.onload = () => show('screen-intro')
+
+/* ════════════════════════════════════════════════════════
+   설문
+════════════════════════════════════════════════════════ */
+function startSurvey() {
+  idx = 0
+  answers = new Array(30).fill(-1)
+  busy = false
+  show('screen-survey')
+  render()
+}
+
+function render() {
+  const q = QUESTIONS[idx]
+
+  document.getElementById('section-chip').textContent = SECTION_NAMES[q.s]
+  document.getElementById('q-counter').textContent = `${idx + 1} / 30`
+  document.getElementById('progress-fill').style.width = `${(idx / 30) * 100}%`
+  document.getElementById('q-num').textContent = `Q${String(q.id).padStart(2,'0')}`
+  document.getElementById('q-text').textContent = q.text
+
+  document.getElementById('back-btn').classList.toggle('hidden', idx === 0)
+
+  // 척도 버튼
+  const grid = document.getElementById('scale-grid')
+  grid.innerHTML = ''
+  for (let i = 0; i <= 5; i++) {
+    const item = document.createElement('div')
+    item.className = 'scale-item'
+
+    const btn = document.createElement('button')
+    btn.className = 'scale-btn' + (answers[idx] === i ? ' selected' : '')
+    btn.textContent = i
+    btn.onclick = () => pick(i)
+
+    const lbl = document.createElement('span')
+    lbl.className = 'scale-label'
+    lbl.textContent = SCALE_LABELS[i]
+
+    item.append(btn, lbl)
+    grid.appendChild(item)
+  }
+}
+
+function pick(val) {
+  if (busy) return
+  answers[idx] = val
+
+  // 선택 하이라이트
+  document.querySelectorAll('.scale-btn').forEach((b, i) =>
+    b.classList.toggle('selected', i === val)
+  )
+
+  if (idx === 29) {
+    setTimeout(goLoading, 350)
+    return
+  }
+  setTimeout(() => slide(idx + 1, 'fwd'), 300)
+}
+
+function goBack() {
+  if (idx === 0 || busy) return
+  slide(idx - 1, 'bwd')
+}
+
+function slide(next, dir) {
+  if (busy) return
+  busy = true
+
+  const card = document.getElementById('q-card')
+  const outCls = dir === 'fwd' ? 'anim-sol' : 'anim-sor'
+  const inCls  = dir === 'fwd' ? 'anim-sir' : 'anim-sil'
+
+  card.classList.add(outCls)
+
+  setTimeout(() => {
+    card.classList.remove(outCls)
+    idx = next
+    render()
+    card.classList.add(inCls)
+    setTimeout(() => { card.classList.remove(inCls); busy = false }, 320)
+  }, 200)
+}
+
+/* ════════════════════════════════════════════════════════
+   로딩
+════════════════════════════════════════════════════════ */
+function goLoading() {
+  show('screen-loading')
+  setTimeout(buildResult, 2500)
+}
+
+/* ════════════════════════════════════════════════════════
+   결과
+════════════════════════════════════════════════════════ */
+function getLevel(score, type) {
+  if (type === 'EE') return score <= 18 ? 'low' : score <= 26 ? 'medium' : 'high'
+  if (type === 'DP') return score <= 5  ? 'low' : score <= 11 ? 'medium' : 'high'
+  return score >= 40 ? 'high' : score >= 30 ? 'medium' : 'low' // PA 역방향
+}
+
+function buildResult() {
+  const ee = answers.slice(0,10).reduce((a,b)=>a+b,0)
+  const dp = answers.slice(10,20).reduce((a,b)=>a+b,0)
+  const pa = answers.slice(20,30).reduce((a,b)=>a+b,0)
+
+  const eeL = getLevel(ee,'EE')
+  const dpL = getLevel(dp,'DP')
+  const paL = getLevel(pa,'PA')
+
+  const danger = [eeL==='high', dpL==='high', paL==='low'].filter(Boolean).length
+  const caution = [eeL==='medium', dpL==='medium', paL==='medium'].filter(Boolean).length
+
+  let status, desc
+  if (danger >= 2)      { status='⚠️ 번아웃 위험 상태';   desc='세 영역 중 두 개 이상에서 위험 신호가 감지됐어요. 지금 당신에게 가장 필요한 건 회복을 위한 쉬어감이에요.' }
+  else if (danger === 1){ status='🟡 번아웃 경계 상태';   desc='일부 영역에서 강한 번아웃 신호가 나타나고 있어요. 지금 이 신호에 귀 기울여 주세요.' }
+  else if (caution >= 2){ status='🟡 번아웃 초기 징후';   desc='여러 영역에서 서서히 소진이 진행되고 있어요. 지금이 관리하기 가장 좋은 타이밍이에요.' }
+  else if (caution === 1){ status='🟢 대체로 안정적';     desc='전반적으로 괜찮은 상태예요. 일부 징후가 보이지만, 지금 잘 관리하면 충분히 회복할 수 있어요.' }
+  else                  { status='🟢 건강한 상태';        desc='세 영역 모두 건강한 상태예요. 지금처럼 나를 돌보는 습관을 유지해 가세요.' }
+
+  document.getElementById('result-inner').innerHTML = `
+    <div class="result-header anim-fiu">
+      <h1>진단 결과</h1>
+      <p>지난 한 달 동안의 나의 상태</p>
+    </div>
+
+    <div class="overall-card anim-fiu" style="animation-delay:.06s">
+      <div class="overall-eyebrow">종합 판정</div>
+      <div class="overall-status">${status}</div>
+      <div class="overall-desc">${desc}</div>
+    </div>
+
+    ${dimCard('EE', ee, eeL, .12)}
+    ${dimCard('DP', dp, dpL, .22)}
+    ${dimCard('PA', pa, paL, .32)}
+
+    <div class="result-actions anim-fiu" style="animation-delay:.42s">
+      <button class="btn-share" onclick="doShare(${ee},${dp},${pa},'${eeL}','${dpL}','${paL}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        공유하기
+      </button>
+      <button class="btn-restart" onclick="startSurvey()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 .49-4.87"/>
+        </svg>
+        다시하기
+      </button>
+    </div>
+  `
+
+  show('screen-result')
+
+  // 점수 바 애니메이션
+  setTimeout(() => {
+    [['EE',ee],['DP',dp],['PA',pa]].forEach(([t,s]) => {
+      const el = document.getElementById('fill-'+t)
+      if (el) el.style.width = (s/50*100)+'%'
+    })
+  }, 160)
+}
+
+function dimCard(type, score, level, delay) {
+  const info = RES[type]
+  const r    = info[level]
+  return `
+    <div class="dim-card anim-fiu" style="animation-delay:${delay}s">
+      <div class="dim-top">
+        <div>
+          <div class="dim-en">${info.en}</div>
+          <div class="dim-ko">${info.ko}</div>
+        </div>
+        <span class="badge ${r.bc}">${r.badge}</span>
+      </div>
+      <div class="score-row">
+        <div class="score-track">
+          <div class="score-fill ${r.fc}" id="fill-${type}" style="width:0%"></div>
+        </div>
+        <span class="score-val">${score} / 50</span>
+      </div>
+      <div class="dim-title">${r.title}</div>
+      <div class="dim-body">${r.body}</div>
+      <div class="tip-box">${r.tip}</div>
+      ${r.wellness ? `<div class="wellness-box">${r.wellness}</div>` : ''}
+      ${r.warn ? `<div class="warning-box">※ ${r.warn}</div>` : ''}
+    </div>`
+}
+
+/* ════════════════════════════════════════════════════════
+   공유
+════════════════════════════════════════════════════════ */
+const LBL = { low:'양호', medium:'경계', high:'위험' }
+const PALBL = { high:'양호', medium:'경계', low:'위험' }
+
+function doShare(ee, dp, pa, eeL, dpL, paL) {
+  const txt =
+    `번아웃 자가진단 결과\n\n` +
+    `🔴 정서적 소진: ${LBL[eeL]} (${ee}/50)\n` +
+    `🟠 탈인격화: ${LBL[dpL]} (${dp}/50)\n` +
+    `🟢 개인적 성취감: ${PALBL[paL]} (${pa}/50)`
+
+  if (navigator.share) {
+    navigator.share({ title:'번아웃 자가진단 결과', text:txt })
+      .catch(() => copy(txt))
+  } else {
+    copy(txt)
+  }
+}
+
+function copy(txt) {
+  navigator.clipboard.writeText(txt)
+    .then(() => alert('결과가 클립보드에 복사됐어요!'))
+    .catch(() => alert('공유 기능을 지원하지 않는 환경이에요.'))
+}
+</script>
+</body>
+</html>
